@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # 🚕 Data warehouse de los taxis amarillos de Nueva York 2024 en SQL Server
 

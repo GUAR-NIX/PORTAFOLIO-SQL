@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Puntualidad de los vuelos comerciales de EE. UU. en PostgreSQL (2024)
 

@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # 🎬 La red del cine en SQL Server: grafos, búsqueda de texto y ventanas sobre IMDb
 

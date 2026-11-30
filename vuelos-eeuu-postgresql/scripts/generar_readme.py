@@ -104,7 +104,7 @@ def render() -> str:
     q_total = int(calidad.loc[calidad["tipo"] == "cuarentena", "vuelos"].sum())
 
     s = []
-    s.append(f"""🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+    s.append(f"""🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Puntualidad de los vuelos comerciales de EE. UU. en PostgreSQL (2024)
 

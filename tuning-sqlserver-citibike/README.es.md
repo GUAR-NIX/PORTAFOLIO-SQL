@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Laboratorio de rendimiento en SQL Server con Citi Bike Nueva York (enero–marzo 2024)
 

@@ -23,7 +23,7 @@ reconciled against the source.
 | **Query tuning** | [Performance lab](tuning-sqlserver-citibike/README.md): 260 measured runs, warm and cold |
 | **Pipeline reliability** | [NYC taxi warehouse](dw-taxis-nyc-sqlserver/README.md): idempotent monthly load that survived a restart |
 | **How it is checked** | [CI workflow](.github/workflows/ci.yml): Ruff, Markdown links, T-SQL syntax with Microsoft's parser, database-free tests, and the PostgreSQL pipeline on a synthetic fixture |
-| **Design and decisions** | The full README of each project (Spanish) has the architecture, limits and reproduction commands |
+| **Design and decisions** | The README of each project has the architecture, decisions, limits and reproduction commands, in English and Spanish |
 
 ## How results were measured
 
@@ -39,9 +39,9 @@ git clone https://github.com/GUAR-NIX/PORTAFOLIO-SQL.git
 cd PORTAFOLIO-SQL/<project>
 ```
 
-Each project has its own README, tests and `docs/GUIA_PASO_A_PASO.md` (Spanish). Raw data are not versioned: a script gets them from
-the official source. The English page of each project is a summary; the full documentation is in Spanish.
-See [CONTRIBUTING.md](CONTRIBUTING.md) to run the checks.
+Each project has its own README (full version in English, `README.md`, and in Spanish, `README.es.md`), tests and a
+step-by-step guide in `docs/GUIA_PASO_A_PASO.md` (Spanish). Raw data are not stored in Git: a script downloads them from the
+official source and checks them against recorded control totals. See [CONTRIBUTING.md](CONTRIBUTING.md) to run the checks.
 
 ## Author
 

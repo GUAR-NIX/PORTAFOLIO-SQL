@@ -1,37 +1,54 @@
 🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
-# Portafolio de SQL
+# SQL Server y PostgreSQL: almacenes de datos, tuning y reconciliación
 
-Data warehouses, modelado dimensional, SCD tipo 2, grafos, optimización de consultas y PostgreSQL, sobre datos públicos reales con millones de filas.
+[![CI](https://github.com/GUAR-NIX/PORTAFOLIO-SQL/actions/workflows/ci.yml/badge.svg)](https://github.com/GUAR-NIX/PORTAFOLIO-SQL/actions/workflows/ci.yml)
 
-**Herramientas principales:** SQL Server · PostgreSQL · T-SQL · Python (pruebas)
+Seis proyectos sobre datos públicos de hasta 205 millones de filas: cargas incrementales, SCD tipo 2, particionado,
+columnstore, grafos y tuning de consultas, reconciliados contra la fuente.
 
-Cada carpeta es un proyecto independiente, con su propio README (resultados primero), guía paso a paso, pruebas automáticas y cómo reproducirlo. Los datos crudos no se versionan: cada proyecto trae un script que los descarga desde la fuente oficial.
+| Proyecto | Resultado medido | Código | Pruebas |
+|---|---|---|---|
+| [Data warehouse de taxis de NYC](dw-taxis-nyc-sqlserver/README.es.md) | **41,2 millones** de viajes; fuente = hecho + cuarentena con diferencia **0** en los 12 meses | [código](dw-taxis-nyc-sqlserver/sql) | [pruebas](dw-taxis-nyc-sqlserver/tests) |
+| [Laboratorio de rendimiento en SQL Server](tuning-sqlserver-citibike/README.es.md) | **92,50–99,96 %** menos páginas leídas en nueve experimentos, con resultados idénticos | [código](tuning-sqlserver-citibike/sql) | [pruebas](tuning-sqlserver-citibike/tests) |
+| [Retrasos de vuelos de EE. UU. en PostgreSQL](vuelos-eeuu-postgresql/README.es.md) | **7,08 millones** de vuelos; índice BRIN de 0,039 MB frente a 47,0 MB del B-tree | [código](vuelos-eeuu-postgresql/sql) | [pruebas](vuelos-eeuu-postgresql/tests) |
+| [Almacén incremental con SCD2](dw-scd2-wide-world-importers/README.es.md) | Carga completa 2.979 ms; incremental sin cambios **26,8 ms** (medianas de 5) | [código](dw-scd2-wide-world-importers/sql) | [pruebas](dw-scd2-wide-world-importers/tests) |
+| [La red del cine como grafo](imdb-grafos-sqlserver/README.es.md) | **205,5 millones** de filas leídas, 0 rechazadas; `SHORTEST_PATH` 2,1 s frente a 62 s de un CTE recursivo | [código](imdb-grafos-sqlserver/sql) | [pruebas](imdb-grafos-sqlserver/tests) |
+| [RFM, cohortes y retención](retail-rfm-cohortes-sql/README.es.md) | **1,07 millones** de líneas reconciliadas con diferencia **0** en filas, unidades e importe | [código](retail-rfm-cohortes-sql/sql) | [pruebas](retail-rfm-cohortes-sql/tests) |
 
-## Proyectos
+## Por dónde empezar
 
-| Proyecto | De qué trata |
+| Si buscas… | Ve a |
 |---|---|
-| [**WideWorldImporters: DW incremental y SCD tipo 2 en SQL Server**](dw-scd2-wide-world-importers/README.es.md) | Data warehouse reproducible construido desde el OLTP oficial WideWorldImporters. Modela ventas, compras e inventario diario; conserva la historia de clientes y productos con SCD2; carga incrementos mediante marcas de agua y… |
-| [**🚕 Data warehouse de los taxis amarillos de Nueva York 2024 en SQL Server**](dw-taxis-nyc-sqlserver/README.es.md) | Data warehouse en T-SQL sobre SQL Server 2025 Express con los 41.169.720 viajes de taxi amarillo de Nueva York de 2024 (12 archivos Parquet oficiales de la TLC). Incluye carga incremental mes a mes e idempotente con auditoría,… |
-| [**🎬 La red del cine en SQL Server: grafos, búsqueda de texto y ventanas sobre IMDb**](imdb-grafos-sqlserver/README.es.md) | Análisis del catálogo de IMDb (6 archivos TSV, 205 M de filas, 102 M solo en title.principals) escrito íntegramente en T-SQL sobre SQL Server 2025 Express. Los TSV se cargan y filtran al vuelo con BULK INSERT / OPENROWSET(BULK) y… |
-| [**🛒 Clientes de un retail online: RFM, cohortes y retención en T-SQL**](retail-rfm-cohortes-sql/README.es.md) | Análisis de clientes de una tienda online del Reino Unido (regalos y artículos para el hogar, muchos clientes mayoristas) con 1.067.371 líneas de factura de dic-2009 a dic-2011. Todo el pipeline está escrito en T-SQL sobre SQL… |
-| [**Laboratorio de rendimiento en SQL Server con Citi Bike Nueva York (enero–marzo 2024)**](tuning-sqlserver-citibike/README.es.md) | Pregunta: ¿cuánto cambian el tiempo de respuesta y las páginas leídas cuando se elige bien el diseño físico (heap, índices cubrientes, índices filtrados, columnstore) y cuando se reescribe la consulta (predicados SARGables,… |
-| [**Puntualidad de los vuelos comerciales de EE. UU. en PostgreSQL (2024)**](vuelos-eeuu-postgresql/README.es.md) | Pregunta: ¿qué aerolíneas, aeropuertos, horas y rutas concentran los retrasos de los vuelos de EE. UU., por qué se retrasan y cuánto se propaga un retraso a los vuelos siguientes del mismo avión? Y, del lado técnico: ¿cuánto… |
+| **Tuning de consultas** | [Laboratorio de rendimiento](tuning-sqlserver-citibike/README.es.md): 260 corridas medidas, en caliente y en frío |
+| **Fiabilidad del pipeline** | [Almacén de taxis de NYC](dw-taxis-nyc-sqlserver/README.es.md): carga mensual idempotente que sobrevivió a un reinicio |
+| **Cómo se comprueba** | [Flujo de CI](.github/workflows/ci.yml): Ruff, enlaces de Markdown, sintaxis T-SQL con el parser de Microsoft, pruebas sin base de datos y el pipeline de PostgreSQL sobre datos sintéticos |
+| **Diseño y decisiones** | El README de cada proyecto tiene la arquitectura, las decisiones, los límites y los comandos para reproducirlo, en inglés y en español |
+
+## Cómo se midieron los resultados
+
+- Los tiempos son medianas de corridas repetidas en un solo equipo local.
+- Las cifras de control se calculan en Python desde los archivos fuente y se comparan con la base de datos.
+- Las pruebas de integración de SQL Server necesitan los datos completos y corren en local; la CI comprueba la sintaxis de
+  cada script T-SQL.
+- El job de PostgreSQL ejecuta los scripts reales sobre siete vuelos sintéticos; no reproduce las cifras publicadas.
 
 ## Cómo usar este repositorio
 
 ```bash
-git clone https://github.com/GUAR-NIX/portafolio-sql.git
-cd portafolio-sql/<proyecto>
+git clone https://github.com/GUAR-NIX/PORTAFOLIO-SQL.git
+cd PORTAFOLIO-SQL/<proyecto>
 ```
 
-Dentro de cada proyecto, sigue la sección «Cómo reproducir» de su README y `docs/GUIA_PASO_A_PASO.md`.
+Cada proyecto tiene su propio README (versión completa en inglés, `README.md`, y en español, `README.es.md`), pruebas y una
+guía paso a paso en `docs/GUIA_PASO_A_PASO.md`. Los datos crudos no se guardan en Git: un script los descarga desde la fuente
+oficial y los compara con cifras de control registradas. Ver [CONTRIBUTING.md](CONTRIBUTING.md) para correr los controles.
 
 ## Autor
 
-**Erick Guarnizo** · [LinkedIn](https://www.linkedin.com/in/erick-g-571a7b3b4)
+**Erick Guarnizo** · [LinkedIn](https://www.linkedin.com/in/erick-g-571a7b3b4) · [Perfil de GitHub](https://github.com/GUAR-NIX)
 
 ## Licencia
 
-El código está bajo licencia [MIT](LICENSE). Los datos de cada proyecto conservan la licencia de su fuente, indicada en su README.
+El código está bajo licencia [MIT](LICENSE). Los datos de cada proyecto conservan la licencia de su fuente, indicada en su
+README.
