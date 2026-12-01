@@ -45,8 +45,8 @@ official source and checks them against recorded control totals. See [CONTRIBUTI
 
 ## Repository history
 
-These projects were built before this repository existed and were published together in a first commit on
-8 November 2026, so the commit history starts there and does not show the work step by step. Each project's
+I worked on these projects locally, on my own computer, and published them to GitHub together in a first commit on
+8 November 2026. That is why the commit history starts there and does not show the work step by step. Each project's
 step-by-step guide (`docs/GUIA_PASO_A_PASO.md`, Spanish) explains every step and includes interview questions with
 their answers. Later changes have their own commits.
 

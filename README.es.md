@@ -46,8 +46,8 @@ oficial y los compara con cifras de control registradas. Ver [CONTRIBUTING.md](C
 
 ## Historial del repositorio
 
-Estos proyectos se construyeron antes de crear este repositorio y se publicaron juntos en un primer commit el
-8 de noviembre de 2026, así que el historial empieza ahí y no muestra el trabajo paso a paso. La guía paso a paso de
+Trabajé estos proyectos en local, en mi computadora, y los publiqué en GitHub juntos en un primer commit el
+8 de noviembre de 2026. Por eso el historial empieza ahí y no muestra el trabajo paso a paso. La guía paso a paso de
 cada proyecto (`docs/GUIA_PASO_A_PASO.md`) explica cada paso e incluye preguntas de entrevista con su respuesta. Los
 cambios posteriores tienen sus propios commits.
 
