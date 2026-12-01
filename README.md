@@ -43,6 +43,13 @@ Each project has its own README (full version in English, `README.md`, and in Sp
 step-by-step guide in `docs/GUIA_PASO_A_PASO.md` (Spanish). Raw data are not stored in Git: a script downloads them from the
 official source and checks them against recorded control totals. See [CONTRIBUTING.md](CONTRIBUTING.md) to run the checks.
 
+## Repository history
+
+These projects were built before this repository existed and were published together in a first commit on
+8 November 2026, so the commit history starts there and does not show the work step by step. Each project's
+step-by-step guide (`docs/GUIA_PASO_A_PASO.md`, Spanish) explains every step and includes interview questions with
+their answers. Later changes have their own commits.
+
 ## Author
 
 **Erick Guarnizo** · [LinkedIn](https://www.linkedin.com/in/erick-g-571a7b3b4) · [GitHub profile](https://github.com/GUAR-NIX)
